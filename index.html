@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: O Desafio da Transnordestina (600x600)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js (para áudio sutil) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* Paleta de Cores Jamildo */
+        :root {
+            --color-jamildo-orange: #f83d03;
+            --color-jamildo-blue: #024796;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        /* Importa a fonte Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+        /* Configuração do Cenário Imersivo */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: var(--font-main);
+            color: white;
+            /* Centraliza o contêiner 600x600 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0; /* Fundo neutro para a página */
+        }
+
+        /* O contêiner principal agora é fixo 600x600 */
+        #infographic-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            overflow: hidden;
+            /* Fundo de gradiente azul, representando o governo/base */
+            background: linear-gradient(180deg, var(--color-jamildo-blue) 0%, #012a5a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Adiciona uma sombra para destacar o widget */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 8px; /* Cantos arredondados */
+        }
+
+        /* Header com a logo */
+        #header-logo {
+            position: absolute;
+            top: 20px; /* Valor fixo */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        #header-logo img {
+            width: 130px; /* Um pouco menor */
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        #header-logo img:hover {
+            opacity: 1;
+        }
+
+        /* Títulos sobrepostos */
+        #title-container {
+            position: relative;
+            z-index: 50;
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+            /* Ajusta posição inicial para o centro do 600x600 */
+            transform: translateY(0); 
+        }
+
+        #title-container h1 {
+            font-size: 2.5rem; /* Ajustado para 600px */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            color: white;
+        }
+
+        #title-container h2 {
+            font-size: 1.25rem; /* Ajustado para 600px */
+            font-weight: 400;
+            color: white; /* Alterado de laranja para branco */
+            opacity: 1; /* Opacidade total para o texto */
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: rgba(248, 61, 3, 0.8); /* Fundo laranja mais opaco */
+            border-color: var(--color-jamildo-orange);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4); /* Sombra para destacar o texto */
+        }
+
+        /* Botão de Interação (O Ponto de Virada) */
+        #start-button {
+            position: relative;
+            z-index: 50;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem; /* Um pouco menor */
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            background-color: var(--color-jamildo-orange);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 10px 30px -10px rgba(248, 61, 3, 0.7);
+            transition: all 0.3s ease;
+            animation: pulse-orange 2s infinite;
+        }
+
+        #start-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px -10px rgba(248, 61, 3, 1);
+            animation-play-state: paused;
+        }
+
+        @keyframes pulse-orange {
+            0% { transform: scale(1); box-shadow: 0 10px 30px -10px rgba(248, 61, 3, 0.7); }
+            50% { transform: scale(1.03); box-shadow: 0 10px 35px -8px rgba(248, 61, 3, 1); }
+            100% { transform: scale(1); box-shadow: 0 10px 30px -10px rgba(248, 61, 3, 0.7); }
+        }
+
+        /* O Cenário: O Abismo (A Lacuna) */
+        #scene-gap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px; /* Altura fixa */
+            z-index: 10;
+        }
+
+        #scene-gap svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            bottom: 0;
+            fill: #001f49; 
+        }
+        
+        .track-endpoint {
+            position: absolute;
+            bottom: 190px; /* Fixo (altura do vale - 10px) */
+            z-index: 20;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem; /* Menor */
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .track-endpoint svg {
+            width: 28px; /* Menor */
+            height: 28px;
+            fill: rgba(255,255,255,0.7);
+        }
+
+        #track-left { left: 30px; } /* Fixo */
+        #track-right { right: 30px; flex-direction: row-reverse; } /* Fixo */
+
+        /* A Ponte (A Solução) */
+        #bridge-container {
+            position: absolute;
+            bottom: 190px; /* Fixo */
+            left: 60px; /* Fixo (padding + ícone) */
+            right: 60px; /* Fixo (padding + ícone) */
+            height: 40px; /* Mais fina */
+            z-index: 25; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #bridge-structure {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-jamildo-orange) 0%, #ff6a3a 100%);
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50' viewBox='0 0 100 50'%3E%3Cdefs%3E%3Cpattern id='a' patternUnits='userSpaceOnUse' width='50' height='50'%3E%3Cpath d='M0 0h50v50H0z' fill-rule='evenodd'/%3E%3Cpath d='M50 50L0 0v50zM0 0l50 50V0z' fill-rule='evenodd' fill-opacity='.5'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 0h100v10H0zM0 40h100v10H0zM0 10h100v30H0z' fill='white'/%3E%3Cpath d='M0 10h100v30H0z' fill='url(%23a)'/%3E%3C/svg%3E");
+            mask-size: 40px 40px; /* Ajusta máscara */
+            mask-repeat: repeat-x;
+            transform: scaleX(0);
+            transform-origin: left;
+            opacity: 0;
+            transition: transform 1.5s cubic-bezier(0.86, 0, 0.07, 1), opacity 0.5s;
+        }
+
+        /* O Trem (A Conclusão) */
+        #train {
+            position: absolute;
+            bottom: 230px; /* Fixo (ponte + altura) */
+            left: 30px; /* Fixo */
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        #train svg {
+            width: 40px; /* Menor */
+            height: 40px;
+            fill: white;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        /* Cards de Informação (Os Pilares do Projeto) */
+        #info-cards-container {
+            position: absolute;
+            bottom: 190px; /* Fixo */
+            left: 60px; /* Fixo */
+            right: 60px; /* Fixo */
+            height: auto;
+            z-index: 30; 
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding-top: 1rem;
+            pointer-events: none; 
+        }
+
+        .info-card {
+            background: rgba(0, 20, 40, 0.75); /* Fundo um pouco mais escuro/opaco */
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--color-jamildo-orange); /* Borda laranja */
+            border-radius: 8px;
+            padding: 1rem 0.5rem; /* Menos padding lateral */
+            text-align: center;
+            width: 85px; /* Largura fixa para caber 5 */
+            
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .info-card .label {
+            font-size: 0.7rem; /* Menor */
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8; /* Um pouco mais claro */
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-card .value {
+            font-size: 0.9rem; /* Menor */
+            font-weight: 700;
+            color: white; /* Alterado de laranja para branco */
+            line-height: 1.2;
+            text-shadow: 0 0 5px var(--color-jamildo-orange), 0 0 8px var(--color-jamildo-orange); /* Efeito de brilho laranja */
+        }
+        
+        /* Ajuste para o card de duas linhas */
+        #card-oae .value {
+             font-size: 0.8rem;
+        }
+
+        /* Classe de Animação - Adicionada via JS */
+        
+        /* 1. Esconde o botão e move o título para cima */
+        #infographic-container.animating #start-button {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        #infographic-container.animating #title-container {
+            transform: translateY(-150px); /* Move o título para cima (valor fixo) */
+        }
+        
+        /* 2. Constrói a ponte */
+        #infographic-container.animating #bridge-structure {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+        
+        /* 3. Revela os cards (pilares) em sequência */
+        #infographic-container.animating .info-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #infographic-container.animating #card-custo { transition-delay: 0.5s; }
+        #infographic-container.animating #card-extensao { transition-delay: 0.7s; }
+        #infographic-container.animating #card-terra { transition-delay: 0.9s; }
+        #infographic-container.animating #card-oae { transition-delay: 1.1s; }
+        #infographic-container.animating #card-regime { transition-delay: 1.3s; }
+        
+        /* 4. O trem atravessa (após a ponte e os cards) */
+        #infographic-container.animating #train {
+            opacity: 1;
+            transition-delay: 1.6s;
+            /* Animação do trem atravessando */
+            animation: drive-train 4s cubic-bezier(0.65, 0, 0.35, 1) 1.8s forwards;
+        }
+        
+        @keyframes drive-train {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* (Largura 600) - (Início 30) - (Padding Fim 30) - (Largura Trem 40) = 500px de movimento */
+                transform: translateX(500px); 
+            }
+        }
+        
+        /* Seção de Responsividade removida, pois o tamanho é fixo */
+
+    </style>
+</head>
+<body class="bg-gray-100"> <!-- Mudado o fundo do body para destacar o widget -->
+
+    <!-- Contêiner Imersivo Principal (600x600) -->
+    <div id="infographic-container">
+
+        <!-- Logo -->
+        <a id="header-logo" href="https://jamildo.com" target="_blank">
+            <img src="https://jamildo.com/media/uploads/brancologojamildo_6xe6mA0.png" alt="Logo Jamildo"
+                 onerror="this.onerror=null; this.src='https://placehold.co/150x40/024796/FFFFFF?text=Jamildo';">
+        </a>
+
+        <!-- 1. Títulos Sobrepostos -->
+        <div id="title-container">
+            <h1>TRANSNORDESTINA</h1>
+            <h2>O Desafio de R$ 415 Milhões</h2>
+        </div>
+
+        <!-- 2. Interação (Ponto de Virada) -->
+        <button id="start-button">
+            Lançar Edital
+        </button>
+
+        <!-- 3. Cenário (O Abismo) -->
+        <div id="scene-gap">
+            <!-- SVG do Vale/Abismo -->
+            <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+                <path d="M0,300 L0,200 C200,100 400,100 500,150 C600,200 800,200 900,150 C1000,100 1200,100 1440,200 L1440,300 L0,300 Z"></path>
+            </svg>
+        </div>
+        
+        <!-- Pontos de Início e Fim dos Trilhos -->
+        <div class="track-endpoint" id="track-left">
+            <!-- Ícone de Trilho -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 22h3V2h-3v20zm11 0h3V2h-3v20zM2 12a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm1 5a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm0-10a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z"></path></svg>
+            <span>Salgueiro</span>
+        </div>
+        <div class="track-endpoint" id="track-right">
+             <!-- Ícone de Trilho -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 22h3V2h-3v20zm11 0h3V2h-3v20zM2 12a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm1 5a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm0-10a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z"></path></svg>
+            <span>Suape</span>
+        </div>
+
+        <!-- 4. A Ponte (A Solução) -->
+        <div id="bridge-container">
+            <div id="bridge-structure"></div>
+        </div>
+
+        <!-- 5. O Trem (A Conclusão) -->
+        <div id="train">
+            <!-- Ícone SVG de um Trem -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 16.5c0 .83-.67 1.5-1.5 1.5S16 17.33 16 16.5V11h-1.3l.6 4H7.7l.6-4H7V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7h-1v5.5zM9 13h6V4H9v9zm-2.5 5c.83 0 1.5-.67 1.5-1.5S7.33 15 6.5 15 5 15.67 5 16.5 5.67 18 6.5 18zm11 0c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zM4 20h16v2H4v-2z"></path></svg>
+        </div>
+
+        <!-- 6. Cards de Informação (Os Pilares) -->
+        <div id="info-cards-container">
+            <div class="info-card" id="card-custo">
+                <div class="label">Valor Máximo</div>
+                <div class="value">R$ 415 Mi</div>
+            </div>
+            <div class="info-card" id="card-extensao">
+                <div class="label">Valor Estimado</div>
+                <div class="value">R$ 382,8 Mi</div>
+            </div>
+            <div class="info-card" id="card-terra">
+                <div class="label">Extensão (Lote 4)</div>
+                <div class="value">73,32 km</div>
+            </div>
+            <div class="info-card" id="card-oae">
+                <div class="label">Desafio Técnico</div>
+                <div class="value">Terra + OAE</div>
+            </div>
+            <div class="info-card" id="card-regime">
+                <div class="label">Regime</div>
+                <div class="value">Semi-Integrada</div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startButton = document.getElementById('start-button');
+            const infographicContainer = document.getElementById('infographic-container');
+
+            // --- Configuração de Áudio (Tone.js) ---
+            
+            // Sintetizador para o som do trem
+            const trainSynth = new Tone.NoiseSynth({
+                noise: { type: 'brown' },
+                envelope: { attack: 0.1, decay: 0.3, sustain: 0.1, release: 0.5 }
+            }).toDestination();
+            const trainFilter = new Tone.AutoFilter({
+                frequency: '8m', // Modulação lenta
+                baseFrequency: 150,
+                octaves: 3
+            }).toDestination();
+            trainSynth.connect(trainFilter);
+
+            // Sintetizador para sons de "construção" (cliques metálicos)
+            const metalSynth = new Tone.MembraneSynth({
+                pitchDecay: 0.01,
+                octaves: 6,
+                oscillator: { type: 'square' },
+                envelope: { attack: 0.001, decay: 0.1, sustain: 0.01, release: 0.2 }
+            }).toDestination();
+
+            // --- Fim da Configuração de Áudio ---
+
+            startButton.addEventListener('click', async () => {
+                // Inicia o contexto de áudio
+                await Tone.start();
+                
+                // Adiciona a classe que dispara todas as animações CSS
+                infographicContainer.classList.add('animating');
+
+                // Toca os sons de "construção" em sequência, sincronizados com os cards
+                const now = Tone.now();
+                metalSynth.triggerAttackRelease('C2', '8n', now + 0.5);
+                metalSynth.triggerAttackRelease('E2', '8n', now + 0.7);
+                metalSynth.triggerAttackRelease('G2', '8n', now + 0.9);
+                metalSynth.triggerAttackRelease('C3', '8n', now + 1.1);
+                metalSynth.triggerAttackRelease('E3', '8n', now + 1.3);
+
+                // Toca o som do trem quando ele começa a andar
+                trainFilter.start(now + 1.8);
+                trainSynth.triggerAttack(now + 1.8);
+                
+                // Para o som do trem após a animação
+                trainSynth.triggerRelease(now + 1.8 + 3.5);
+                trainFilter.stop(now + 1.8 + 3.5);
+                
+            }, { once: true }); // Garante que o botão só possa ser clicado uma vez
+        });
+    </script>
+
+</body>
+</html>
+
+
